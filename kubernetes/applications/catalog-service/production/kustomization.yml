@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- github.com/rezacomplete/catalog-service/k8s?ref=5ccf74c3f56adfc616b1f87db806de49996f2d5a
+- github.com/rezacomplete/catalog-service/k8s?ref=f0723a49d513a1d5743b0bbe532afb040ee88049
 
 patchesStrategicMerge:
 - patch-env.yml
@@ -18,7 +18,7 @@ configMapGenerator:
 images:
 - name: catalog-service
   newName: ghcr.io/rezacomplete/catalog-service
-  newTag: 5ccf74c3f56adfc616b1f87db806de49996f2d5a
+  newTag: f0723a49d513a1d5743b0bbe532afb040ee88049
 
 replicas:
 - count: 2
