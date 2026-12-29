@@ -2,24 +2,24 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - github.com/rezacomplete/catalog-service/k8s?ref=main
+- github.com/rezacomplete/catalog-service/k8s?ref=5ccf74c3f56adfc616b1f87db806de49996f2d5a
 
 patchesStrategicMerge:
-  - patch-env.yml
-  - patch-resources.yml
-  - patch-volumes.yml
+- patch-env.yml
+- patch-resources.yml
+- patch-volumes.yml
 
 configMapGenerator:
-  - behavior: merge
-    files:
-      - application-prod.yml
-    name: catalog-config
+- behavior: merge
+  files:
+  - application-prod.yml
+  name: catalog-config
 
 images:
-  - name: catalog-service
-    newName: ghcr.io/polarbookshop/catalog-service
-    newTag: latest
+- name: catalog-service
+  newName: ghcr.io/rezacomplete/catalog-service
+  newTag: 5ccf74c3f56adfc616b1f87db806de49996f2d5a
 
 replicas:
-  - count: 2
-    name: catalog-service
+- count: 2
+  name: catalog-service
